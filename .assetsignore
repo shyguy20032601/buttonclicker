@@ -1,0 +1,14 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+.github
+.github/**
+.gitignore
+README.md
+node_modules
+node_modules/**
+.env*
+wrangler.toml
+wrangler.json
+wrangler.jsonc
