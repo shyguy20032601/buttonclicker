@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self';">
+    <title>Pressworks</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./192.png">
+<meta name="theme-color" content="#233e40">
+<script defer src="./offline.js"></script>
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon"></div>
+            <div><h1>PRESSWORKS</h1><span class="version">Version 0.10.1</span></div>
+        </div>
+        <div class="save-controls">
+            <span class="core-pill" title="Spendable Cores">💠 <span id="coreCount">0</span> Cores</span>
+            <small id="offline" role="status"></small><span id="saveStatus">Saved</span>
+            <button id="manualSave" class="save-button">Save</button>
+        </div>
+    </header>
+    <p id="notice" class="notice" hidden></p>
+    <div class="workspace">
+        <section class="console">
+            <div class="wallet">
+                <span class="eyebrow">AVAILABLE CREDITS</span>
+                <div class="balance"><span class="currency">◈</span> <span id="balance">0</span></div>
+                <div class="income">+<span id="income">0</span> / sec</div>
+            </div>
+            <div class="press-stage">
+                <div id="floatingNumbers"></div>
+                <button id="mainButton" class="press-button" data-skin="red" aria-label="Press for credits">
+                    <span class="button-housing"><span class="button-ring"><span class="button-cap">PRESS</span></span></span>
+                </button>
+                <div class="press-caption">
+                    <strong>+<span id="tapPower">1</span> credits per press</strong>
+                    <span id="critInfo">5% critical chance · ×5</span>
+                    <span id="boostStatus" hidden></span>
+                    <span class="keyboard-hint">Click or press Space</span>
+                </div>
+            </div>
+            <section id="comboPanel" class="combo-panel" aria-label="Click combo">
+                <div class="combo-heading">
+                    <div><strong id="comboCount">0</strong> <span>click combo</span></div>
+                    <strong id="comboMultiplier">×1</strong>
+                </div>
+                <progress id="comboProgress" max="1250" value="0" aria-label="Combo time remaining"></progress>
+                <div class="combo-details"><span id="comboHint">10 consecutive clicks to start ×1.25</span><span id="comboTime">1.25s between clicks</span></div>
+            </section>
+            <section id="worldPanel" class="world-panel" data-biome="industrial" aria-label="World progression">
+                <div class="world-panel-header">
+                    <div><span id="activeBiomeIcon" class="world-icon">🏭</span><strong id="activeBiomeName">Industrial District</strong></div>
+                    <button id="viewBiomes" class="save-button">Biomes</button>
+                </div>
+                <div class="world-level"><strong id="engineeringLevel">Engineering Lv 1</strong><span id="engineeringProgressText">0 / 250 XP</span></div>
+                <progress id="engineeringProgress" value="0" max="250" aria-label="Engineering level progress"></progress>
+                <div class="world-level"><strong id="activeMastery">Biome mastery Lv 1</strong><span id="masteryProgressText">0 / 100 XP</span></div>
+                <progress id="masteryProgress" value="0" max="100" aria-label="Biome mastery progress"></progress>
+                <div class="world-level world-discovery"><span id="latestMaterial">Press to discover materials.</span><button id="viewCollection" class="save-button">Collection</button></div>
+            </section>
+            <div id="bonusEvent" class="bonus-event" hidden>
+                <div><strong id="eventName"></strong><p id="eventDescription"></p></div>
+                <button id="claimEvent">Claim</button>
+            </div>
+            <div id="prestigeBanner" class="prestige-banner" hidden>
+                <div><strong>Prestige available!</strong><span>Claim <span id="bannerCores">+0 Cores</span> by rebuilding.</span></div>
+                <button id="viewPrestige">View Prestige</button>
+            </div>
+            <div class="statistics">
+                <div class="stat"><span>Lifetime earnings</span><strong id="lifetimeEarnings">0</strong></div>
+                <div class="stat"><span>Total presses</span><strong id="totalPresses">0</strong></div>
+                <div class="stat"><span>Machines</span><strong id="totalOwned">0</strong></div>
+            </div>
+        </section>
+        <section class="workshop">
+            <div class="workshop-header">
+                <h2>Workshop</h2>
+                <div class="tabs">
+                    <button class="tab active" data-view="generators" aria-pressed="true">Generators</button>
+                    <button class="tab" data-view="upgrades" aria-pressed="false">Upgrades</button>
+                    <button class="tab" data-view="achievements" aria-pressed="false">Achievements</button>
+                    <button class="tab" data-view="prestige" id="prestigeTab" aria-pressed="false">Prestige</button>
+                    <button class="tab" data-view="cores" aria-pressed="false">Core Shop</button>
+                    <button class="tab" data-view="stats" aria-pressed="false">Statistics</button>
+                    <button class="tab" data-view="laboratory" aria-pressed="false">Designs</button>
+                    <button class="tab" data-view="settings" aria-pressed="false">Settings</button>
+                    <button class="tab" data-view="production" aria-pressed="false">Production</button>
+                    <button class="tab" data-view="research" aria-pressed="false">Research</button>
+                    <button class="tab" data-view="automation" id="autoTab" aria-pressed="false">Automation</button>
+                    <button class="tab" data-view="biomes" aria-pressed="false">Biomes</button>
+                    <button class="tab" data-view="collection" aria-pressed="false">Collection</button>
+                    <button class="tab" data-view="foundry" aria-pressed="false">Foundry</button>
+                </div>
+            </div>
+            <div class="shop-body">
+                <div id="generators">
+                    <div class="toolbar">
+                        <span>Buy quantity</span>
+                        <div class="quantity-buttons">
+                            <button class="quantity active" data-quantity="1">×1</button>
+                            <button class="quantity" data-quantity="10">×10</button>
+                            <button class="quantity" data-quantity="100">×100</button>
+                            <button class="quantity" data-quantity="max">MAX</button>
+                        </div>
+                    </div>
+                    <p class="shop-note">Milestones boost each machine type automatically. Every higher-tier machine adds 0.5% to the previous type's production, up to +50%. Prices grow by 18% per machine. Purchase previews include both bonuses, before new achievements.</p>
+                    <div id="generatorList" class="shop-grid"></div>
+                </div>
+                <div id="upgrades" hidden>
+                    <div class="toolbar"><span id="upgradeSummary"></span><label class="filter"><input id="showAllUpgrades" type="checkbox"> Show all</label></div>
+                    <div id="upgradeList" class="shop-grid"></div>
+                </div>
+                <div id="achievements" hidden>
+                    <div id="achievementSummary" class="achievement-summary"></div>
+                    <div id="achievementList"></div>
+                </div>
+                <div id="prestige" hidden>
+                    <section class="lab-panel">
+                        <h3 id="prestigeStatus">Prestige locked</h3>
+                        <p id="prestigeRequirement"></p>
+                        <div class="prestige-difficulty"><strong id="prestigeTier">Tier 1</strong><span id="prestigeTierNext"></span></div>
+                        <div class="lab-stats">
+                            <div><span>Run earnings</span><strong id="runEarned">0</strong></div>
+                            <div><span>Core multiplier</span><strong id="coreBonus">×1</strong></div>
+                            <div><span>Rebuilds</span><strong id="prestigeCount">0</strong></div>
+                        </div>
+                        <div class="prestige-reward">
+                            <div><span>Reward now</span><strong id="prestigeReward">+0 Cores</strong></div>
+                            <div><span>Multiplier after prestige</span><strong id="prestigeAfter">—</strong></div>
+                        </div>
+                        <h4 id="prestigeGoalLabel">First prestige requirement</h4>
+                        <progress id="prestigeProgress" max="1000000" value="0"></progress>
+                        <p id="prestigeHint"></p>
+                        <p id="prestigeEta"></p>
+                        <p id="prestigeBiome" class="world-next-run"></p>
+                        <button id="prestigeButton" class="purchase-button">Prestige · <span id="prestigeGain">+0 Cores</span></button>
+                        <p>The first ten lifetime Cores give the full bonus; subsequent Cores have diminishing returns. Core Amplifier and Core Resonance strengthen the bonus. Spending Cores never removes it. Additional Cores within one run require exponentially more credits. Every five completed prestiges triples the first-Core requirement. Achievements, designs, Core upgrades, research and automation settings survive prestige.</p>
+                    </section>
+                </div>
+                <div id="cores" hidden>
+                    <section class="core-shop-header">
+                        <h3>Core Shop</h3>
+                        <p id="coreShopSummary"></p>
+                        <p>Spend Cores on permanent upgrades. Your lifetime Core multiplier is never reduced.</p>
+                    </section>
+                    <section class="core-advisor" aria-labelledby="coreAdvisorTitle">
+                        <div class="advisor-header">
+                            <h3 id="coreAdvisorTitle">Recommended Core purchases</h3>
+                            <label for="advisorFocus">Playstyle
+                                <select id="advisorFocus">
+                                    <option value="balanced">Balanced</option>
+                                    <option value="active">Active clicking</option>
+                                    <option value="idle">Idle production</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p id="coreAdvisorHint"></p>
+                        <div id="coreAdvisorList"></div>
+                    </section>
+                    <div id="coreShopList" class="shop-grid"></div>
+                    <h3 class="section-heading">Repeatable mastery upgrades</h3>
+                    <p class="shop-note">Each has 10 levels. Prices scale by ×1.65 per previous level, rounded up. Bonuses are additive within each mastery.</p>
+                    <div id="coreLevelList" class="shop-grid"></div>
+                </div>
+                <div id="research" hidden>
+                    <section class="core-shop-header">
+                        <h3>Research Laboratory</h3>
+                        <p id="researchSummary">Unlocks at 10 lifetime Cores.</p>
+                        <p>Spend Cores to permanently advance through each branch. Research survives prestige and never reduces your lifetime Core multiplier.</p>
+                    </section>
+                    <section class="research-branch branch-manual">
+                        <h3 class="section-heading">Manual engineering</h3>
+                        <p class="shop-note">Press power and sustained combos.</p>
+                        <div id="researchManual" class="shop-grid"></div>
+                    </section>
+                    <section class="research-branch branch-industrial">
+                        <h3 class="section-heading">Industrial automation</h3>
+                        <p class="shop-note">Automatic purchasing and increased throughput.</p>
+                        <div id="researchIndustrial" class="shop-grid"></div>
+                    </section>
+                    <section class="research-branch branch-precision">
+                        <h3 class="section-heading">Precision engineering</h3>
+                        <p class="shop-note">Critical chance and critical strength.</p>
+                        <div id="researchPrecision" class="shop-grid"></div>
+                    </section>
+                </div>
+                <div id="automation" hidden>
+                    <section class="automation-panel">
+                        <h3 id="automationState">Automation inactive</h3>
+                        <div class="automation-toggle">
+                            <div><label for="autoGenerators">Buy generators automatically</label><small id="autoGenHint">Research required</small></div>
+                            <input id="autoGenerators" type="checkbox" disabled>
+                        </div>
+                        <div class="automation-toggle">
+                            <div><label for="autoUpgrades">Buy ordinary upgrades automatically</label><small id="autoUpHint">Research required</small></div>
+                            <input id="autoUpgrades" type="checkbox" disabled>
+                        </div>
+
+<label class="automation-field" for="share">Spend from new earnings</label>
+<select id="share">
+<option value="25">25% - Save more</option>
+<option value="50">50% - Balanced</option>
+<option value="75">75% - Grow faster</option>
+<option value="100">100% - Spend all new income</option>
+</select>
+<p id="keep"></p>
+<strong id="mine"></strong>
+<p>Changing a setting protects your current balance. Automation pauses while hidden or closed and never spends Cores.</p>
+                        <button id="viewResearch" class="save-button">View Research</button>
+                    </section>
+                </div>
+                <div id="stats" hidden>
+                    <div class="toolbar">
+                        <strong>Progress report</strong>
+                        <button id="copyStats" class="save-button">Copy Statistics</button>
+                    </div>
+                    <p id="statsHistoryNote" class="stats-note" hidden>Some lifetime counters were not tracked before V0.4. Previously known values are retained; new counters cover V0.4 onward.</p>
+                    <div id="statsList"></div>
+                    <p class="stats-note">Active time excludes periods when the app is hidden, closed or suspended. Base offline production is 50% of normal production, before offline upgrades. Peak production includes temporary boosts.</p>
+                </div>
+                <div id="biomes" hidden>
+                    <section class="world-overview" id="biomeOverview" data-biome="industrial">
+                        <div class="world-level"><h3 id="biomeOverviewName">Industrial District</h3><strong id="biomeUnlockedCount">1 / 6 unlocked</strong></div>
+                        <p id="biomeOverviewEffects"></p>
+                        <p id="biomeTravelHint"></p>
+                        <p>New worlds require lifetime Cores and completed prestiges. Choose a world before you earn or spend credits in a new run. During a run, select a destination for your next prestige instead. Mastery and collected materials are permanent.</p>
+                    </section>
+                    <div id="biomeList" class="shop-grid"></div>
+                </div>
+                <div id="collection" hidden>
+                    <section class="collection-overview">
+                        <h3>Material collection</h3>
+                        <div class="world-level"><strong id="collectionSummary">0 / 30 discovered</strong><span id="materialTotal">0 materials</span></div>
+                        <progress id="collectionProgress" value="0" max="30" aria-label="Materials discovered"></progress>
+                        <p>Manual presses give 1 Engineering XP, 1 active biome mastery XP, and an independent chance to find one material. Discoveries and levels survive prestige. Use materials in the Foundry to craft permanent equipment; spent materials remain in your collection history.</p>
+                        <div class="collection-actions"><button id="viewFoundry" class="save-button">Open Foundry</button></div>
+                    </section>
+                    <div class="collection-toolbar">
+                        <label for="collectionFilter">Biome</label>
+                        <select id="collectionFilter">
+                            <option value="all">All biomes</option>
+                            <option value="industrial">Industrial District</option>
+                            <option value="frozen">Frozen Wasteland</option>
+                            <option value="volcanic">Volcanic Forge</option>
+                            <option value="abyssal">Abyssal Depths</option>
+                            <option value="orbital">Orbital Station</option>
+                            <option value="singularity">The Singularity</option>
+                        </select>
+                    </div>
+                    <div id="materialList" class="material-list"></div>
+                </div>
+                <div id="foundry" hidden>
+                    <section class="foundry-overview">
+                        <div class="world-level"><h3>Equipment loadout</h3><strong id="gearSummary">0 / 24 crafted</strong></div>
+                        <p>Craft once, equip whenever you want. Choose one item per slot. Equipment, blueprints you've crafted, and material discoveries survive prestige.</p>
+                        <div id="equipmentSlots" class="equipment-slots"></div>
+                    </section>
+                    <div class="foundry-toolbar">
+                        <div class="collection-toolbar">
+                            <label for="foundryFilter">Blueprints</label>
+                            <select id="foundryFilter">
+                                <option value="all">All biomes</option>
+                                <option value="industrial">Industrial District</option>
+                                <option value="frozen">Frozen Wasteland</option>
+                                <option value="volcanic">Volcanic Forge</option>
+                                <option value="abyssal">Abyssal Depths</option>
+                                <option value="orbital">Orbital Station</option>
+                                <option value="singularity">The Singularity</option>
+                            </select>
+                        </div>
+                        <label class="filter"><input id="foundryReadyOnly" type="checkbox"> Ready to craft only</label>
+                    </div>
+                    <p id="foundryRecipeSummary" class="shop-note"></p>
+                    <div id="gearList" class="shop-grid"></div>
+                </div>
+                <div id="production" hidden>
+                    <section class="production-summary">
+                        <span>Current passive production</span>
+                        <strong id="productionTotal">0 credits/sec</strong>
+                        <span id="productionBase">Base: 0 /sec</span>
+                    </section>
+                    <p id="productionEmpty" class="shop-note">Buy a generator to see its contribution.</p>
+                    <div id="productionList"></div>
+                </div>
+                <div id="laboratory" hidden>
+                    <h3 class="skin-title">Button designs</h3>
+                    <div id="skinList" class="shop-grid"></div>
+                </div>
+                <div id="settings" hidden>
+                    <section class="transfer-panel">
+                        <h3>Save transfer</h3>
+                        <p>Your game saves automatically in this browser or app. To move to a different device, export your save as text, then import it there. This does not automatically sync devices.</p>
+                        <div class="transfer-actions">
+                            <button id="exportSave" class="save-button">Export save</button>
+                            <button id="importSave" class="save-button">Import save</button>
+                        </div>
+                        <button id="restoreImportBackup" class="save-button" hidden>Review previous save backup</button>
+                    </section>
+                    <section class="reset-panel">
+                        <h3>Reset game</h3>
+                        <p>Start from the beginning. This deletes your credits, machines, upgrades, achievements, button designs, prestige history, all Cores, Core Shop upgrades, research, automation settings, lifetime statistics, biome progress, Engineering XP, mastery, materials and equipment.</p>
+                        <p><strong>This cannot be undone.</strong> Unlike prestige, nothing carries over.</p>
+                        <button id="resetGame" class="danger-button">Reset all progress</button>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<template id="shopCardTemplate">
+    <article class="item-card">
+        <div class="item-header"><div class="item-icon"></div><span class="item-badge"></span></div>
+        <div class="item-name"></div><div class="item-description"></div><div class="item-detail"></div>
+        <button class="purchase-button"></button>
+    </article>
+</template>
+<template id="achievementTemplate">
+    <article class="achievement-card">
+        <div class="achievement-icon"></div>
+        <div class="achievement-info"><div class="achievement-name"></div><div class="achievement-description"></div>
+            <progress class="achievement-progress"></progress><div class="achievement-count"></div></div>
+    </article>
+</template>
+<template id="skinTemplate">
+    <article class="item-card skin-card"><div class="skin-swatch"></div><div class="item-name skin-name"></div>
+        <div class="item-detail skin-requirement"></div><button class="purchase-button"></button></article>
+</template>
+<dialog id="offlineDialog">
+    <div class="dialog-symbol">◈</div><h2>Welcome back!</h2>
+    <p>Your machines kept producing while you were away.</p>
+    <div id="offlineAmount"></div><p id="offlineDuration"></p>
+    <form method="dialog"><button class="dialog-button">Continue</button></form>
+</dialog>
+<dialog id="prestigeDialog">
+    <h2>Rebuild your workshop?</h2><p id="prestigeConfirmation"></p>
+    <p>Lifetime statistics, achievements, Cores, permanent upgrades, research, designs, Engineering XP, biome mastery, materials and equipment are retained. This cannot be undone.</p>
+    <button id="confirmPrestige" class="dialog-button">Confirm prestige</button>
+    <form method="dialog"><button class="cancel-button">Cancel</button></form>
+</dialog>
+<dialog id="statsReportDialog">
+    <h2>Statistics report</h2>
+    <p>Select and copy the report if clipboard access is unavailable.</p>
+    <textarea id="statsReportText" rows="12" readonly aria-label="Statistics report"></textarea>
+    <form method="dialog"><button class="dialog-button">Close</button></form>
+</dialog>
+<dialog id="exportDialog">
+    <h2>Export your save</h2>
+    <p>Copy this entire save text. Keep it somewhere safe or paste it into Pressworks on another device.</p>
+    <textarea id="exportText" rows="11" readonly aria-label="Pressworks save text" spellcheck="false"></textarea>
+    <p id="exportFeedback" role="status"></p>
+    <button id="copySaveText" class="dialog-button">Copy save</button>
+    <form method="dialog"><button class="cancel-button">Close</button></form>
+</dialog>
+<dialog id="importDialog">
+    <h2>Import a save</h2>
+    <p>Paste the complete save text. Review the save before replacing your current progress. Importing does not merge two games.</p>
+    <textarea id="importText" rows="10" aria-label="Paste Pressworks save" spellcheck="false" maxlength="1000000" placeholder="Paste your exported save here"></textarea>
+    <p id="importFeedback" role="status"></p>
+    <button id="reviewSave" class="save-button">Review save</button>
+    <button id="confirmImport" class="dialog-button" disabled>Replace progress and load save</button>
+    <form method="dialog"><button class="cancel-button">Cancel</button></form>
+</dialog>
+<dialog id="resetDialog">
+    <h2>Reset all progress?</h2>
+    <p>Every bit of progress, including prestige and permanent upgrades, will be deleted. You will start a brand-new game.</p>
+    <label class="reset-label" for="resetPhrase">Type RESET to confirm</label>
+    <input id="resetPhrase" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RESET">
+    <p id="resetError" class="reset-error" role="alert" hidden></p>
+    <button id="confirmReset" class="danger-button" disabled>Delete progress and start fresh</button>
+    <form method="dialog"><button class="cancel-button">Cancel</button></form>
+</dialog>
+</body>
+</html>
