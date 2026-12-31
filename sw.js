@@ -1,6 +1,6 @@
 
 const prefix='pressworks:'+self.registration.scope+':'
-const key=prefix+'v011-1798718294151'
+const key=prefix+'v013-install-1798743852617'
 const files=['./','game.js','cloud.js','cloud-config.js','supabase.js','style.css','offline.js','app.webmanifest','192.png','512.png']
 const urls=files.map(f=>new URL(f,self.registration.scope).href)
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:'reload'})))))

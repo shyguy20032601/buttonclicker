@@ -322,3 +322,20 @@ dialog h2 {margin:10px 0;font-size:25px}dialog p {font-size:13px;color:var(--mut
 #accountActions {display:grid;gap:10px}
 #cloudStatus,#offline {font-size:11px;color:var(--green)}
 #cloudConflict p {overflow-wrap:anywhere}
+
+
+/* V0.13 Quick start */
+#tutorialPopup[hidden]{display:none!important}
+.tutorial-popup{position:relative;z-index:5;margin:0 0 16px;padding:13px 16px;border:1px solid #abc9bc;border-radius:14px;background:#f4faf5;box-shadow:0 4px 14px #233e401c}
+.tutorial-heading,.tutorial-controls{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tutorial-label{font-size:12px;font-weight:800;color:#27685c}
+.tutorial-skip{border:0;background:none;color:#486760;font-size:12px;text-decoration:underline;padding:8px}
+.tutorial-content h2{font-size:19px;margin:3px 0 4px}
+.tutorial-content p{font-size:13px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.tutorial-controls{justify-content:flex-end;flex-wrap:wrap}
+.tutorial-controls button{min-height:42px;width:auto;margin:0}
+#tutorialNext{min-width:90px}
+#tutorialBack:disabled{opacity:.4}
+.tutorial-focus{outline:3px solid #d89549!important;outline-offset:3px}
+@media(min-width:850px){body.tutorial-active .workspace{height:max(520px,calc(100dvh - 285px))}}
+@media(max-width:849px){.tutorial-popup{position:sticky;top:6px;padding:9px 12px;z-index:9}.tutorial-content h2{font-size:17px}.tutorial-content p{font-size:12px}.tutorial-controls button{min-height:44px}}

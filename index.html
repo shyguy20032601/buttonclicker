@@ -20,7 +20,7 @@
     <header class="topbar">
         <div class="brand">
             <div class="brand-icon"></div>
-            <div><h1>PRESSWORKS</h1><span class="version">Version 0.11</span></div>
+            <div><h1>PRESSWORKS</h1><span class="version">Version 0.13</span></div>
         </div>
         <div class="save-controls">
             <span class="core-pill" title="Spendable Cores">💠 <span id="coreCount">0</span> Cores</span>
@@ -28,10 +28,32 @@
             <small id="cloudStatus" role="status">Guest</small>
             <small id="offline" role="status"></small>
             <span id="saveStatus">Saved</span>
+            <button id="desktopInstall" class="save-button" type="button" hidden>Install Pressworks</button><a id="macInstallTop" class="save-button" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.13.0" target="_blank" rel="noopener noreferrer" hidden>Mac app (beta)</a>
             <button id="manualSave" class="save-button">Save</button>
         </div>
     </header>
     <p id="notice" class="notice" hidden></p>
+ <section id="installOffer" class="tutorial-popup" hidden>
+  <h2>Install Pressworks</h2>
+  <p>Play from your desktop. Your current browser save stays available.</p>
+  <button id="installOfferYes" class="save-button" type="button">Install web app</button>
+  <button id="installOfferNo" class="save-button" type="button">Maybe later</button>
+ </section>
+    <section id="tutorialPopup" class="tutorial-popup" aria-labelledby="tutorialTitle" hidden>
+        <div class="tutorial-heading">
+            <span class="tutorial-label">Quick start <span id="tutorialStep"></span></span>
+            <button id="tutorialSkip" class="tutorial-skip" type="button">Skip tutorial</button>
+        </div>
+        <div class="tutorial-content" aria-live="polite">
+            <h2 id="tutorialTitle"></h2>
+            <p id="tutorialText"></p>
+        </div>
+        <div class="tutorial-controls">
+            <button id="tutorialBack" class="save-button" type="button">Back</button>
+            <button id="tutorialShow" class="save-button" type="button">Show me</button>
+            <button id="tutorialNext" class="purchase-button" type="button">Next</button>
+        </div>
+    </section>
     <div class="workspace">
         <section class="console">
             <div class="wallet">
@@ -299,6 +321,17 @@
                     <div id="skinList" class="shop-grid"></div>
                 </div>
                 <div id="settings" hidden>
+ <section id="desktopInstallSettings" class="transfer-panel" hidden>
+  <h3>Install Pressworks</h3>
+  <p id="installHelp">Play in its own desktop window.</p>
+  <button id="installFromSettings" class="save-button" type="button" hidden>Install web app</button>
+  <p><a id="nativeRelease" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.13.0" target="_blank" rel="noopener noreferrer">Native desktop installers (beta builds)</a></p>
+ </section>
+                    <section class="transfer-panel">
+                        <h3>Quick start</h3>
+                        <p>Replay the tutorial without losing any progress.</p>
+                        <button id="replayTutorial" class="save-button" type="button">Replay tutorial</button>
+                    </section>
                     <section class="transfer-panel">
                         <h3>Save transfer</h3>
                         <p>Your game saves automatically. Signed-in players can sync through their account. Export and import remain available for backups.</p>
