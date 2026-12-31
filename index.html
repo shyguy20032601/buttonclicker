@@ -3,26 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://ctlafncprmakgdtwvbjx.supabase.co; img-src 'self';">
     <title>Pressworks</title>
     <link rel="stylesheet" href="style.css">
-    <script src="game.js" defer></script>
-
-<link rel="manifest" href="./app.webmanifest">
-<link rel="apple-touch-icon" href="./192.png">
-<meta name="theme-color" content="#233e40">
-<script defer src="./offline.js"></script>
+    <link rel="manifest" href="./app.webmanifest">
+    <link rel="apple-touch-icon" href="./192.png">
+    <meta name="theme-color" content="#233e40">
+    <script defer src="supabase.js"></script>
+    <script defer src="cloud-config.js"></script>
+    <script defer src="cloud.js"></script>
+    <script defer src="game.js"></script>
+    <script defer src="offline.js"></script>
 </head>
 <body>
 <main class="app">
     <header class="topbar">
         <div class="brand">
             <div class="brand-icon"></div>
-            <div><h1>PRESSWORKS</h1><span class="version">Version 0.10.1</span></div>
+            <div><h1>PRESSWORKS</h1><span class="version">Version 0.11</span></div>
         </div>
         <div class="save-controls">
             <span class="core-pill" title="Spendable Cores">💠 <span id="coreCount">0</span> Cores</span>
-            <small id="offline" role="status"></small><span id="saveStatus">Saved</span>
+            <button id="accountOpen" class="save-button" type="button">Account</button>
+            <small id="cloudStatus" role="status">Guest</small>
+            <small id="offline" role="status"></small>
+            <span id="saveStatus">Saved</span>
             <button id="manualSave" class="save-button">Save</button>
         </div>
     </header>
@@ -296,7 +301,7 @@
                 <div id="settings" hidden>
                     <section class="transfer-panel">
                         <h3>Save transfer</h3>
-                        <p>Your game saves automatically in this browser or app. To move to a different device, export your save as text, then import it there. This does not automatically sync devices.</p>
+                        <p>Your game saves automatically. Signed-in players can sync through their account. Export and import remain available for backups.</p>
                         <div class="transfer-actions">
                             <button id="exportSave" class="save-button">Export save</button>
                             <button id="importSave" class="save-button">Import save</button>
@@ -376,6 +381,34 @@
     <p id="resetError" class="reset-error" role="alert" hidden></p>
     <button id="confirmReset" class="danger-button" disabled>Delete progress and start fresh</button>
     <form method="dialog"><button class="cancel-button">Cancel</button></form>
+</dialog>
+<dialog id="accountDialog">
+    <h2>Pressworks account</h2>
+    <p id="accountInfo">Play as a guest or sign in to sync your saves.</p>
+    <form id="accountForm">
+        <label for="accountEmail">Email address</label>
+        <input id="accountEmail" type="email" autocomplete="email" required>
+        <label for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required>
+        <button class="dialog-button" id="accountLogin" type="submit">Sign in</button>
+        <button class="save-button" type="button" id="accountRegister">Create account</button>
+        <button class="save-button" type="button" id="accountRecover">Forgot password?</button>
+        <button class="dialog-button" type="button" id="accountNewPassword" hidden>Set new password</button>
+    </form>
+    <div id="accountActions" hidden>
+        <button class="dialog-button" id="accountSync">Sync now</button>
+        <button class="save-button" id="accountLogout">Sign out</button>
+    </div>
+    <p id="accountMessage" role="status"></p>
+    <form method="dialog"><button class="cancel-button">Close</button></form>
+</dialog>
+<dialog id="cloudConflict">
+    <h2>Choose your save</h2>
+    <p>Another device has saved progress. Keep one complete save. Progress from both devices cannot be combined safely.</p>
+    <p id="localSummary"></p><button id="keepLocal" class="dialog-button">Keep this device</button>
+    <p id="remoteSummary"></p><button id="keepRemote" class="dialog-button">Use cloud save</button>
+    <p id="conflictMessage">The other save will be kept as a local backup.</p>
+    <form method="dialog"><button class="cancel-button">Decide later</button></form>
 </dialog>
 </body>
 </html>
