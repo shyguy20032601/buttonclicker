@@ -20,15 +20,15 @@
     <header class="topbar">
         <div class="brand">
             <div class="brand-icon"></div>
-            <div><h1>PRESSWORKS</h1><span class="version">Version 0.14</span></div>
+            <div><h1>PRESSWORKS</h1><span class="version">Version 0.14.1</span></div>
         </div>
         <div class="save-controls">
             <span class="core-pill" title="Spendable Cores">💠 <span id="coreCount">0</span> Cores</span>
-            <button class="save-button" id="community">Community</button><button id="accountOpen" class="save-button" type="button">Account</button>
+            <button class="save-button" id="community">Leaderboards</button><button id="accountOpen" class="save-button" type="button">Account</button>
             <small id="cloudStatus" role="status">Guest</small>
             <small id="offline" role="status"></small>
             <span id="saveStatus">Saved</span>
-            <button id="desktopInstall" class="save-button" type="button" hidden>Install Pressworks</button><a id="macInstallTop" class="save-button" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.0" target="_blank" rel="noopener noreferrer" hidden>Mac app (beta)</a>
+            <button id="desktopInstall" class="save-button" type="button" hidden>Install Pressworks</button><a id="macInstallTop" class="save-button" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.1" target="_blank" rel="noopener noreferrer" hidden>Mac app (beta)</a>
             <button id="manualSave" class="save-button">Save</button>
         </div>
     </header>
@@ -325,7 +325,7 @@
   <h3>Install Pressworks</h3>
   <p id="installHelp">Play in its own desktop window.</p>
   <button id="installFromSettings" class="save-button" type="button" hidden>Install web app</button>
-  <p><a id="nativeRelease" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.0" target="_blank" rel="noopener noreferrer">Native desktop installers (beta builds)</a></p>
+  <p><a id="nativeRelease" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.1" target="_blank" rel="noopener noreferrer">Native desktop installers (beta builds)</a></p>
  </section>
                     <section class="transfer-panel">
                         <h3>Quick start</h3>
@@ -432,10 +432,10 @@
         <button class="dialog-button" type="button" id="accountNewPassword" hidden>Set new password</button>
     </form>
     <div id="accountActions" hidden>
- <p id="myName"></p>
+ <p id="myName"></p><button id="dev14" hidden>Developer panel</button>
  <input id="change14" placeholder="New username" maxlength="18">
  <button id="rename14">Save username</button>
- <button id="toggle14">Incoming cards</button>
+ <button id="toggle14">Receive stats from other players</button>
  <p>Sign out starts a blank guest game. Unsynced progress stays on this device.</p>
         <button class="dialog-button" id="accountSync">Sync now</button>
         <button class="save-button" id="accountLogout">Sign out</button>
@@ -456,7 +456,7 @@
  <button class="save-button">Close</button>
  </form>
 
- <h2>Community</h2>
+ <h2 id="title14">Leaderboards</h2><div id="rankTabs"></div>
 
  <select id="category" aria-label="Community view">
  <option>Cores</option><option>Credits</option><option>Prestiges</option><option>Presses</option><option>Engineering</option><option>Collection</option><option>Players</option><option>Share</option><option>Feed</option><option>Inbox</option><option>History</option>

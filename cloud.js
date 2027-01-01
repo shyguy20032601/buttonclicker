@@ -24,12 +24,12 @@
  const q=$('search14')
  const signed=()=>s&&m?.user.id===s&&!w
 
- let page=0,seq=0,me
+ let page=0,seq=0,me,role={}
 
  async function rpc(op,arg='',pg=0){
   if(!signed())throw Error('Sign in through Account first.')
   const {data,error}=await g.rpc('pw14_api',{op,arg,pg})
-  if(error)throw error
+  if(error)throw Error(error.code==='PGRST202'?'Rankings unavailable. Please try again later.':error.message)
   return data
  }
 
@@ -47,9 +47,18 @@
  async function refresh(){
   if(!signed())return
   me=await rpc('me')
-  $('community').textContent='Community'+(me.unread?' ('+me.unread+')':'')
-  $('myName').textContent='@'+me.name
-  $('toggle14').textContent='Incoming cards: '+(me.inbox?'On':'Off')
+
+  const info=await g.rpc('pw141',{
+   query_name:null,
+   page_no:0
+  })
+
+  role=info.data||{}
+
+  $('dev14').hidden=!role.dev
+  $('share14').textContent='Share Stats'+(me.unread?' ('+me.unread+')':'')
+  $('myName').textContent='@'+me.name+(role.dev?' [DEV]':'')
+  $('toggle14').textContent='Receive stats from other players: '+(me.inbox?'On':'Off')
  }
 
  const fmt=x=>typeof x==='number'
@@ -65,13 +74,18 @@
 
  async function show(){
   const id=++seq,op=mode.value
+  const board=categories.includes(op)
+  $('pages14').hidden=true
+
+  for(const btn of tabs.children)
+   btn.setAttribute('aria-pressed',btn.textContent===op)
 
   list.replaceChildren()
   msg.textContent='Loading...'
 
   q.hidden=op!=='Players'
   $('send14').hidden=op!=='Share'
-  $('pages14').hidden=op==='Share'
+  $('find14').hidden=board
 
   await refresh()
 
@@ -80,13 +94,38 @@
    return
   }
 
-  const data=await rpc(op,q.value.trim(),page)
+  let data
+
+  if(op==='Players'&&role.dev){
+
+   const res=await g.rpc('pw141',{
+    query_name:q.value.trim(),
+    page_no:page
+   })
+
+   if(res.error)throw res.error
+
+   data=res.data
+
+  }else{
+   data=await rpc(op,q.value.trim(),page)
+  }
 
   if(id!==seq)return
 
   const rows=data.rows||data
 
-  msg.textContent=data.rank
+  $('pages14').hidden=!page&&rows.length<25
+
+  if(board){
+   const header=line(list,'','div')
+   header.className='rank14'
+
+   for(const text of ['Rank','Player',op])
+    line(header,text,'span')
+  }
+
+  msg.textContent=data.total!=null?data.total+' registered players - '+rows.length+' shown':data.rank
    ?'Your global rank #'+data.rank
    :rows.length?'Select a player to compare':'No results'
 
@@ -95,6 +134,18 @@
 
   for(const r of rows){
    const card=line(list,'','details')
+
+   if(board){
+    const head=line(card,'','summary')
+    head.className='rank14'
+
+    if(r.name===me.name)
+     head.classList.add('mine14')
+
+    line(head,'#'+r.place,'span')
+    line(head,r.name+(r.name===me.name?' (you)':'')+(r.name===role.name?' [DEV]':''),'span')
+    line(head,fmt(r.stats[op]),'span')
+   }else
 
    line(
     card,
@@ -131,18 +182,70 @@
       value?'Synced '+new Date(value).toLocaleString():'No cloud save yet'
      )
     }
-    else row(key,value,me.stats[key])
+    else if(value&&typeof value==='object'){
+
+     line(card,key,'strong')
+
+     line(
+      card,
+      Array.isArray(value)
+       ?value.join(', ')||'-'
+       :Object.entries(value)
+        .map(([a,b])=>a+' '+b)
+        .join(', ')||'-'
+     )
+
+    }else row(key,value,me.stats[key])
    }
   }
 
   if(op==='Inbox')await refresh()
  }
 
+ const categories=[
+  'Cores',
+  'Credits',
+  'Prestiges',
+  'Presses',
+  'Engineering',
+  'Collection'
+ ]
+
+ const tabs=$('rankTabs')
+
+ for(const name of categories){
+  const btn=line(tabs,name,'button')
+
+  btn.onclick=run(()=>{
+   mode.value=name
+   page=0
+   return show()
+  })
+ }
+
  function open(op){
+  const board=op==='Cores'
+
+  tabs.hidden=!board
+  mode.hidden=board||op==='Players'
+
+  $('title14').textContent=board?'Leaderboards':op==='Players'?'Developer panel':'Share Stats'
+
+  for(const option of mode.options)
+   option.hidden=categories.includes(option.value)||option.value==='Players'
+
+  q.value=''
   mode.value=op
   page=0
   box.showModal()
   run(show)()
+ }
+
+ $('dev14').onclick=()=>{
+  if(role.dev){
+   $('accountDialog').close()
+   open('Players')
+  }
  }
 
  $('community').onclick=()=>open('Cores')

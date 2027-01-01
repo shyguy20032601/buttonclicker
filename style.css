@@ -412,3 +412,52 @@ dialog h2 {margin:10px 0;font-size:25px}dialog p {font-size:13px;color:var(--mut
 #myName{
  overflow-wrap:anywhere
 }
+
+
+#social [hidden]{
+ display:none!important
+}
+
+#rankTabs:not([hidden]){
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ clear:both
+}
+
+#rankTabs button{
+ font-size:13px;
+ padding:10px 2px
+}
+
+#rankTabs button[aria-pressed=true]{
+ color:white;
+ background:#233e40
+}
+
+#social .rank14{
+ display:grid;
+ grid-template-columns:46px 1fr auto;
+ text-align:left;
+ gap:8px;
+ padding:12px 5px;
+ align-items:center;
+ font-size:14px;
+ overflow-wrap:anywhere
+}
+
+#social div.rank14{
+ color:#536c68;
+ font-size:12px;
+ border-bottom:1px solid #bbc9c6
+}
+
+#social .mine14{
+ background:#ddf3ea;
+ color:#126450
+}
+
+#social .rank14 span:last-child{
+ text-align:right;
+ font-variant-numeric:tabular-nums
+}
+
