@@ -339,3 +339,76 @@ dialog h2 {margin:10px 0;font-size:25px}dialog p {font-size:13px;color:var(--mut
 .tutorial-focus{outline:3px solid #d89549!important;outline-offset:3px}
 @media(min-width:850px){body.tutorial-active .workspace{height:max(520px,calc(100dvh - 285px))}}
 @media(max-width:849px){.tutorial-popup{position:sticky;top:6px;padding:9px 12px;z-index:9}.tutorial-content h2{font-size:17px}.tutorial-content p{font-size:12px}.tutorial-controls button{min-height:44px}}
+
+
+.save-controls,.topbar,.toolbar{
+ flex-wrap:wrap
+}
+
+#guest14{
+ font-size:13px;
+ margin:6px;
+ text-align:center
+}
+
+#social{
+ width:min(94vw,580px);
+ max-height:85dvh;
+ overflow:auto;
+ padding:16px
+}
+
+#social button,
+#social input,
+#social select,
+#accountActions button,
+#change14,
+#signup14{
+ padding:10px;
+ margin:3px;
+ max-width:100%;
+ border:1px solid #bbc9c6;
+ border-radius:8px;
+ background:white;
+ color:#233e40
+}
+
+#social summary{
+ cursor:pointer;
+ padding:13px;
+ text-align:left;
+ overflow-wrap:anywhere;
+ font-weight:bold
+}
+
+#social details{
+ border-bottom:1px solid #ccd9d2
+}
+
+#social details[open]{
+ background:#edf7f1
+}
+
+#social table{
+ width:100%;
+ font-size:13px;
+ text-align:left;
+ overflow-wrap:anywhere;
+ table-layout:fixed
+}
+
+#social td{
+ padding:5px
+}
+
+#social tr:first-child{
+ font-weight:bold
+}
+
+#social form{
+ float:right
+}
+
+#myName{
+ overflow-wrap:anywhere
+}
