@@ -461,3 +461,42 @@ dialog h2 {margin:10px 0;font-size:25px}dialog p {font-size:13px;color:var(--mut
  font-variant-numeric:tabular-nums
 }
 
+
+
+[data-skin=aurora]{
+ --cap-light:#adfff4;
+ --cap-main:#23b9b2;
+ --cap-mid:#4276c4;
+ --cap-dark:#563790;
+ --cap-edge:#9afae2
+}
+
+.gift15{
+ padding:8px 10px;
+ font-size:13px;
+ border-radius:8px;
+ margin:3px 0;
+ line-height:1.4
+}
+
+.on15{
+ background:#dbf4e9;
+ color:#195e52;
+ font-weight:700
+}
+
+.gift15 progress{
+ display:block;
+ width:100%;
+ height:8px;
+ margin-top:5px;
+ accent-color:#207a69
+}
+
+#check15{
+ margin:12px 0;
+ background:#fffdf8;
+ border-radius:12px;
+ padding:6px
+}
+

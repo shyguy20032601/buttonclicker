@@ -61,8 +61,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v0.14.1 >/dev/null 2>&1; then
+          if gh release view v0.15.0 >/dev/null 2>&1; then
             echo "Release already exists. Keeping existing installers."
             exit 0
           fi
-          gh release create v0.14.1 installers/*.exe installers/*.dmg --target "$GITHUB_SHA" --title "Pressworks V0.14.1 Desktop Beta" --prerelease --notes "Windows x64 installer and macOS Intel (x64) and Apple silicon (arm64) disk images. Beta builds without trusted platform signing or Apple notarization. The browser version remains available. Sign into your Pressworks account to sync existing progress."
+          gh release create v0.15.0 installers/*.exe installers/*.dmg --target "$GITHUB_SHA" --title "Pressworks V0.15 Desktop Beta" --prerelease --notes "Windows x64 installer and macOS Intel (x64) and Apple silicon (arm64) disk images. Beta builds without trusted platform signing or Apple notarization. The browser version remains available. Sign into your Pressworks account to sync existing progress."

@@ -20,7 +20,7 @@
     <header class="topbar">
         <div class="brand">
             <div class="brand-icon"></div>
-            <div><h1>PRESSWORKS</h1><span class="version">Version 0.14.1</span></div>
+            <div><h1>PRESSWORKS</h1><span class="version">Version 0.15</span></div>
         </div>
         <div class="save-controls">
             <span class="core-pill" title="Spendable Cores">💠 <span id="coreCount">0</span> Cores</span>
@@ -28,7 +28,7 @@
             <small id="cloudStatus" role="status">Guest</small>
             <small id="offline" role="status"></small>
             <span id="saveStatus">Saved</span>
-            <button id="desktopInstall" class="save-button" type="button" hidden>Install Pressworks</button><a id="macInstallTop" class="save-button" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.1" target="_blank" rel="noopener noreferrer" hidden>Mac app (beta)</a>
+            <button id="desktopInstall" class="save-button" type="button" hidden>Install Pressworks</button><a id="macInstallTop" class="save-button" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.15.0" target="_blank" rel="noopener noreferrer" hidden>Mac app (beta)</a>
             <button id="manualSave" class="save-button">Save</button>
         </div>
     </header>
@@ -113,7 +113,7 @@
                     <button class="tab active" data-view="generators" aria-pressed="true">Generators</button>
                     <button class="tab" data-view="upgrades" aria-pressed="false">Upgrades</button>
                     <button class="tab" data-view="achievements" aria-pressed="false">Achievements</button>
-                    <button class="tab" data-view="prestige" id="prestigeTab" aria-pressed="false">Prestige</button>
+                    <button class="tab" id="tab15" data-view="daily15">Rewards</button><button class="tab" data-view="prestige" id="prestigeTab" aria-pressed="false">Prestige</button>
                     <button class="tab" data-view="cores" aria-pressed="false">Core Shop</button>
                     <button class="tab" data-view="stats" aria-pressed="false">Statistics</button>
                     <button class="tab" data-view="laboratory" aria-pressed="false">Designs</button>
@@ -148,10 +148,34 @@
                     <div id="achievementSummary" class="achievement-summary"></div>
                     <div id="achievementList"></div>
                 </div>
-                <div id="prestige" hidden>
+                <div id="daily15" hidden>
+
+ <section class="transfer-panel">
+  <h3>Daily rewards</h3>
+
+  <p>Miss a day? Pick up where you left off. Boosts start when claimed and survive prestige.</p>
+
+  <button class="purchase-button" id="get15">
+   Claim
+  </button>
+
+  <p id="clock15"></p>
+
+  <div id="calendar15"></div>
+
+ </section>
+
+ <section class="transfer-panel">
+  <h3>Biome contract</h3>
+  <div id="tasks15"></div>
+ </section>
+
+ </div>
+
+ <div id="prestige" hidden>
                     <section class="lab-panel">
                         <h3 id="prestigeStatus">Prestige locked</h3>
-                        <p id="prestigeRequirement"></p>
+                        <div id="check15"></div><p id="prestigeRequirement"></p>
                         <div class="prestige-difficulty"><strong id="prestigeTier">Tier 1</strong><span id="prestigeTierNext"></span></div>
                         <div class="lab-stats">
                             <div><span>Run earnings</span><strong id="runEarned">0</strong></div>
@@ -325,7 +349,7 @@
   <h3>Install Pressworks</h3>
   <p id="installHelp">Play in its own desktop window.</p>
   <button id="installFromSettings" class="save-button" type="button" hidden>Install web app</button>
-  <p><a id="nativeRelease" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.14.1" target="_blank" rel="noopener noreferrer">Native desktop installers (beta builds)</a></p>
+  <p><a id="nativeRelease" href="https://github.com/shyguy20032601/buttonclicker/releases/tag/v0.15.0" target="_blank" rel="noopener noreferrer">Native desktop installers (beta builds)</a></p>
  </section>
                     <section class="transfer-panel">
                         <h3>Quick start</h3>
