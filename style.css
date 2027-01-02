@@ -500,3 +500,26 @@ dialog h2 {margin:10px 0;font-size:25px}dialog p {font-size:13px;color:var(--mut
  padding:6px
 }
 
+
+/* V0.15.1 reward cards */
+#daily15 .transfer-panel:first-child{container-type:inline-size}
+#calendar15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.reward151{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px;border:1px solid #d9d8ce;border-radius:12px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:480px){#calendar15{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:400px){#calendar15{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reward151:last-child{grid-column:1/-1}
+.reward-head151{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px;font-weight:700}
+.reward-day151{color:#62716b}
+.reward-status151{color:#67746e}
+.reward-icon151{font-size:26px;line-height:1.35;margin-top:2px}
+.reward-name151{font-size:14px}
+.reward-detail151{font-size:12px;line-height:1.4}
+.claimed151{background:#def2e8;border-color:#abd0bb}
+.claimed151 .reward-status151{color:#19664f}
+.ready151{background:#fff4d9;border:2px solid #c29448;padding:10px;box-shadow:0 2px 6px #ac7b3520}
+.ready151 .reward-status151{color:#865e21}
+.contract-reward151{background:var(--cream);margin:8px 3px 3px;padding:12px;border-radius:10px;border:1px solid var(--border);font-size:12px;line-height:1.6}
+.contract-reward151 strong{display:block;font-size:13px}
+.contract-extra151{color:#815819;font-weight:600;margin:3px 0}
+.contract-note151{color:#5c6f69;font-size:11px;margin-top:4px}
+.full151{background:#e1f4eb;border-color:#86bda6;color:#195e52}
